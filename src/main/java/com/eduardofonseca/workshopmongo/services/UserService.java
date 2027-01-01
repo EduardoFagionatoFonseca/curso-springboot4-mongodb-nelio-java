@@ -2,6 +2,7 @@ package com.eduardofonseca.workshopmongo.services;
 
 import com.eduardofonseca.workshopmongo.UserRepository;
 import com.eduardofonseca.workshopmongo.domain.User;
+import com.eduardofonseca.workshopmongo.dto.UserDTO;
 import com.eduardofonseca.workshopmongo.services.exception.ObjectNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -21,5 +22,13 @@ public class UserService {
     public User findById(String id) {
         return repo.findById(id)
                 .orElseThrow(() -> new ObjectNotFoundException("Object not found"));
+    }
+
+    public User insert(User obj) {
+        return repo.insert(obj);
+    }
+
+    public User fromDTO(UserDTO objDto){
+        return new User(objDto.getId(), objDto.getName(), objDto.getEmail());
     }
 }
