@@ -1,6 +1,6 @@
 package com.eduardofonseca.workshopmongo.services;
 
-import com.eduardofonseca.workshopmongo.UserRepository;
+import com.eduardofonseca.workshopmongo.repository.UserRepository;
 import com.eduardofonseca.workshopmongo.domain.User;
 import com.eduardofonseca.workshopmongo.dto.UserDTO;
 import com.eduardofonseca.workshopmongo.services.exception.ObjectNotFoundException;
@@ -8,7 +8,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class UserService {
