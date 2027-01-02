@@ -2,6 +2,7 @@ package com.eduardofonseca.workshopmongo.config;
 
 import com.eduardofonseca.workshopmongo.domain.Post;
 import com.eduardofonseca.workshopmongo.domain.User;
+import com.eduardofonseca.workshopmongo.dto.AuthorDTO;
 import com.eduardofonseca.workshopmongo.repository.PostRepository;
 import com.eduardofonseca.workshopmongo.repository.UserRepository;
 import org.jspecify.annotations.NonNull;
@@ -33,11 +34,11 @@ public class Instantiation implements CommandLineRunner {
         User maria = new User(null, "Maria Brown", "maria@gmail.com");
         User alex = new User(null, "Alex Green", "alex@gmail.com");
         User bob = new User(null, "Bob Gray", "bob@gmail.com");
-
-        Post post1 = new Post(null, sdf.parse("21/03/2026"), "Partiu viagem", "Vou viajar pros EUA, abraços", maria);
-        Post post2 = new Post(null, sdf.parse("10/12/2026"), "Amo a millie!", "amo minha cachorrinha nova", maria);
-
         userRepository.saveAll(Arrays.asList(maria, alex, bob));
+
+        Post post1 = new Post(null, sdf.parse("21/03/2026"), "Partiu viagem", "Vou viajar pros EUA, abraços", new AuthorDTO(maria));
+        Post post2 = new Post(null, sdf.parse("10/12/2026"), "Amo a millie!", "amo minha cachorrinha nova",  new AuthorDTO(maria));
+
         postRepository.saveAll(Arrays.asList(post1, post2));
     }
 }
