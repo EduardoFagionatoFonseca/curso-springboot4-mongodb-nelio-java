@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class UserService {
@@ -31,6 +32,18 @@ public class UserService {
     public void delete(String id){
         findById(id);
         repo.deleteById(id);
+    }
+
+    public User update(User obj) {
+        User newObj = repo.findById(obj.getId())
+                .orElseThrow(() -> new ObjectNotFoundException("Object not found"));
+        updateData(newObj, obj);
+        return repo.save(newObj);
+    }
+
+    private void updateData(User newObj, User obj){
+        newObj.setEmail(obj.getEmail());
+        newObj.setName(obj.getName());
     }
 
     public User fromDTO(UserDTO objDto){
